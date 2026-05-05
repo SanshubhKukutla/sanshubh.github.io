@@ -1,0 +1,118 @@
+:root {
+  --bg: #f5f1e8;
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #d8d2c4;
+  --link: #1a1a1a;
+  --link-underline: #1a1a1a;
+  --scene: #8a8580;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1816;
+    --fg: #e8e4dc;
+    --muted: #8a8580;
+    --rule: #2e2a25;
+    --link: #e8e4dc;
+    --link-underline: #e8e4dc;
+    --scene: #4a4641;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--fg);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body { background: transparent; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1 0 auto;
+  max-width: 760px;
+  width: 100%;
+  padding: clamp(36px, 6vw, 64px) clamp(24px, 6vw, 80px) 180px;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+}
+
+p {
+  margin: 24px 0 8px;
+}
+
+ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 0 0 8px;
+}
+
+li {
+  margin: 2px 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.footer-note {
+  margin-top: 40px;
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+
+.scene {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  line-height: 1.05;
+  color: var(--scene);
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  html, body { font-size: 17px; }
+  .scene { font-size: 9px; }
+}
